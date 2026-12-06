@@ -781,6 +781,123 @@
       border: 1px solid var(--accent); background: var(--accent); color: #fff;
     }
     .btn-primary:hover { filter: brightness(1.1); }
+
+    /* ========== UI 美化（覆盖层） ========== */
+    :root {
+      color-scheme: dark;
+      --grad: linear-gradient(135deg, #58a6ff 0%, #bc8cff 100%);
+      --grad-btn: linear-gradient(135deg, #1f6feb 0%, #8957e5 100%);
+    }
+
+    body {
+      background:
+        radial-gradient(900px 400px at 85% -10%, rgba(137, 87, 229, .14), transparent 60%),
+        radial-gradient(800px 380px at 8% -8%, rgba(31, 111, 235, .16), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    .header { border-bottom: none; padding: 44px 0 26px; }
+    .header::after {
+      content: ""; display: block; width: 120px; height: 3px; margin: 22px auto 0;
+      background: var(--grad); border-radius: 3px;
+    }
+    .header h1 {
+      font-size: 34px; letter-spacing: 2px;
+      background: var(--grad);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header h1 span { color: inherit; }
+    .header p { letter-spacing: .5px; }
+
+    .toolbar, .collect-bar {
+      background: rgba(22, 27, 34, .82);
+      border-color: #272d36;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    }
+
+    .search-box input, .collect-input { border-radius: 10px; transition: border-color .2s, box-shadow .2s; }
+    .search-box input:focus, .collect-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(88, 166, 255, .15);
+    }
+
+    .tag-btn.active { background: var(--grad-btn); border-color: transparent; box-shadow: 0 2px 10px rgba(31, 111, 235, .35); }
+
+    .collect-btn { background: var(--grad-btn); border: none; border-radius: 10px; }
+    .collect-btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--accent); }
+
+    .stats { align-items: center; }
+    .stats b {
+      background: var(--grad);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .article-card {
+      border-radius: 14px;
+      border-color: #272d36;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(88, 166, 255, .55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+    }
+    .article-card.expanded { border-color: rgba(88, 166, 255, .45); }
+
+    .card-num { background: var(--grad-btn); box-shadow: 0 2px 8px rgba(31, 111, 235, .35); }
+
+    .batch-btn { border-radius: 10px; transition: all .2s; }
+    .batch-manage { margin-left: auto; color: var(--red); }
+    .batch-manage:hover { background: rgba(248, 81, 73, .12); border-color: var(--red); color: var(--red); }
+    .batch-danger { color: #fff; background: var(--red); border-color: var(--red); }
+    .batch-danger:hover { filter: brightness(1.1); }
+
+    /* 单篇删除按钮 */
+    .card-del {
+      border: none; background: transparent; cursor: pointer;
+      font-size: 14px; line-height: 1; padding: 4px 6px; border-radius: 6px;
+      color: var(--text2); opacity: .55; transition: all .2s; flex-shrink: 0;
+    }
+    .card-del:hover { opacity: 1; color: var(--red); background: rgba(248, 81, 73, .12); }
+    .article-card.selectable .card-del { display: none; }
+
+    /* 批量选择模式 */
+    .select-bar {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      padding: 12px 16px; margin-bottom: 16px;
+      background: rgba(31, 111, 235, .08);
+      border: 1px solid rgba(88, 166, 255, .35); border-radius: 12px;
+    }
+    .select-bar[hidden] { display: none; }
+    .select-count { font-size: 13px; color: var(--text); margin-right: auto; }
+    .select-count b { color: var(--accent); font-size: 16px; }
+
+    .article-card.selectable .card-summary { cursor: default; }
+    .article-card.selectable:hover { transform: none; }
+    .article-card.selected {
+      border-color: var(--accent);
+      background: rgba(31, 111, 235, .07);
+      box-shadow: 0 0 0 1px rgba(88, 166, 255, .35);
+    }
+    .card-check {
+      width: 18px; height: 18px; margin-top: 6px; cursor: pointer;
+      accent-color: #1f6feb; flex-shrink: 0;
+    }
+
+    .btn-danger {
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--red); background: var(--red); color: #fff;
+    }
+    .btn-danger:hover { filter: brightness(1.1); }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 6px; border: 2px solid var(--bg); }
+    ::-webkit-scrollbar-thumb:hover { background: #48525e; }
+    ::-webkit-scrollbar-track { background: transparent; }
   </style>
 </head>
 
@@ -822,6 +939,16 @@
   <div class="batch-actions">
     <button type="button" class="batch-btn" onclick="expandAll()">📂 全部展开</button>
     <button type="button" class="batch-btn" onclick="collapseAll()">📁 全部折叠</button>
+    <button type="button" class="batch-btn batch-manage" onclick="toggleSelectMode()">🗑 批量管理</button>
+  </div>
+
+  <!-- 批量选择操作条 -->
+  <div class="select-bar" id="selectBar" hidden>
+    <span class="select-count">已选 <b id="selectedCount">0</b> 篇</span>
+    <button type="button" class="batch-btn" onclick="selectAllVisible()">☑ 全选当前</button>
+    <button type="button" class="batch-btn" onclick="clearSelection()">清空</button>
+    <button type="button" class="batch-btn batch-danger" onclick="deleteSelected()">🗑 删除所选</button>
+    <button type="button" class="batch-btn" onclick="toggleSelectMode()">退出</button>
   </div>
 
   <!-- Articles Container -->
@@ -850,6 +977,17 @@
       <div class="modal-actions">
         <button type="button" class="btn-ghost" onclick="closeCollectModal()">取消</button>
         <button type="button" class="btn-primary" onclick="submitManualCollect()">解析并收录</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-mask" hidden>
+    <div class="modal" style="max-width:420px">
+      <h3 class="modal-title">确认删除</h3>
+      <p class="modal-desc" id="confirmText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="closeConfirm()">取消</button>
+        <button type="button" class="btn-danger" onclick="confirmYes()">删除</button>
       </div>
     </div>
   </div>
@@ -1271,16 +1409,35 @@
       }
     ];
 
-    // ========== 本地一键收录（localStorage 持久化 + 热更新） ==========
+    // ========== 本地数据层：收录(extra) + 删除(removed)，均存 localStorage ==========
     const LS_KEY_EXTRA = 'wechat_articles:extra';
-    function loadExtraArticles() {
-      try { return JSON.parse(localStorage.getItem(LS_KEY_EXTRA) || '[]') || []; } catch (e) { return []; }
+    const LS_KEY_REMOVED = 'wechat_articles:removed';
+    function loadJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || '') || fallback; } catch (e) { return fallback; }
     }
-    function saveExtraArticles(list) {
-      try { localStorage.setItem(LS_KEY_EXTRA, JSON.stringify(list)); } catch (e) {}
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
+    function loadExtraArticles() { return loadJson(LS_KEY_EXTRA, []); }
+    function saveExtraArticles(list) { saveJson(LS_KEY_EXTRA, list); }
+
     let extraArticles = loadExtraArticles();
-    let articles = BASE_ARTICLES.concat(extraArticles);
+    let removedUrls = new Set(loadJson(LS_KEY_REMOVED, []));
+    let articles = [];
+
+    // 基础数据 + 本地收录 - 已删除（按 url 标记，base 与收录文章统一处理）
+    function rebuildArticles() {
+      articles = BASE_ARTICLES.concat(extraArticles).filter(a => !removedUrls.has(a.url));
+    }
+    rebuildArticles();
+
+    // 统一重渲染入口：标签 → 卡片 → 恢复激活标签 → 应用当前筛选（单通道，避免重复渲染）
+    function rerenderAll() {
+      renderTagFilters();
+      renderArticles();
+      applyActiveTagButtons();
+      filterCards();
+    }
 
     // allTags 改在 renderTagFilters 中按需计算，保证新增文章的标签能热更新
 
@@ -1320,15 +1477,17 @@
     function renderArticles() {
       const container = document.getElementById('articlesContainer');
       container.innerHTML = articles.map((a, idx) => `
-    <article class="article-card" data-id="${a.id}" data-tags="${a.tags.join(',').toLowerCase()}"
+    <article class="article-card${selectMode ? ' selectable' : ''}${selectMode && selectedUrls.has(a.url) ? ' selected' : ''}" data-id="${a.id}" data-url="${a.url.replace(/"/g, '&quot;')}" data-tags="${a.tags.join(',').toLowerCase()}"
              data-text="${((a.title + ' ' + a.summary + ' ' + a.keyPoints.join(' ') + ' ' + a.account).toLowerCase()).replace(/"/g, '&quot;').replace(/'/g, '&#39;')}">
 
       <!-- 折叠视图：标题 + 简介（始终可见） -->
       <div class="card-summary" onclick="toggleCard(this)">
+        ${selectMode ? `<input type="checkbox" class="card-check" ${selectedUrls.has(a.url) ? 'checked' : ''} onclick="event.stopPropagation();toggleSelectCard(this.closest('.article-card'))">` : ''}
         <span class="card-num">#${idx + 1}</span>
         <div class="card-summary-body">
           <div class="card-title-row">
             <h2 class="card-title">${a.title}</h2>
+            <button type="button" class="card-del" title="删除这篇文章" onclick="event.stopPropagation();removeOneArticle(this)">🗑</button>
             <span class="expand-icon">▼</span>
           </div>
           <div class="card-meta">
@@ -1393,6 +1552,7 @@
     // ========== 折叠/展开逻辑 ==========
     function toggleCard(summaryEl) {
       const card = summaryEl.closest('.article-card');
+      if (selectMode) { toggleSelectCard(card); return; }
       card.classList.toggle('expanded');
     }
 
@@ -1455,6 +1615,100 @@
       document.getElementById('totalCount').textContent = articles.length;
       document.getElementById('repoCount').textContent = totalRepos;
       document.getElementById('visibleCount').textContent = articles.length;
+    }
+
+    // ========== 删除 / 批量删除 ==========
+    function deleteArticlesByUrl(urls) {
+      const set = new Set(urls);
+      urls.forEach(u => removedUrls.add(u));
+      saveJson(LS_KEY_REMOVED, [...removedUrls]);
+      extraArticles = extraArticles.filter(a => !set.has(a.url));
+      saveExtraArticles(extraArticles);
+      rebuildArticles();
+      rerenderAll();
+    }
+
+    function removeOneArticle(btn) {
+      const card = btn.closest('.article-card');
+      const url = card.dataset.url;
+      const title = card.querySelector('.card-title')?.textContent || '该文章';
+      askConfirm(`确定删除「${title}」吗？（仅在本浏览器移除）`, () => {
+        deleteArticlesByUrl([url]);
+        showToast('已删除');
+      });
+    }
+
+    // ---- 批量选择模式 ----
+    let selectMode = false;
+    let selectedUrls = new Set();
+
+    function toggleSelectMode() {
+      selectMode = !selectMode;
+      selectedUrls.clear();
+      document.getElementById('selectBar').hidden = !selectMode;
+      renderArticles();
+      filterCards();
+      updateSelectedCount();
+    }
+
+    function toggleSelectCard(card) {
+      const url = card.dataset.url;
+      if (selectedUrls.has(url)) selectedUrls.delete(url); else selectedUrls.add(url);
+      card.classList.toggle('selected', selectedUrls.has(url));
+      const cb = card.querySelector('.card-check');
+      if (cb) cb.checked = selectedUrls.has(url);
+      updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      const el = document.getElementById('selectedCount');
+      if (el) el.textContent = selectedUrls.size;
+    }
+
+    function selectAllVisible() {
+      document.querySelectorAll('.article-card:not(.hidden)').forEach(c => selectedUrls.add(c.dataset.url));
+      syncSelectionDom();
+    }
+
+    function clearSelection() {
+      selectedUrls.clear();
+      syncSelectionDom();
+    }
+
+    function syncSelectionDom() {
+      document.querySelectorAll('.article-card').forEach(c => {
+        const on = selectedUrls.has(c.dataset.url);
+        c.classList.toggle('selected', on);
+        const cb = c.querySelector('.card-check');
+        if (cb) cb.checked = on;
+      });
+      updateSelectedCount();
+    }
+
+    function deleteSelected() {
+      if (selectedUrls.size === 0) { showToast('请先勾选要删除的文章', 'warn'); return; }
+      askConfirm(`确定删除选中的 ${selectedUrls.size} 篇文章吗？（仅在本浏览器移除）`, () => {
+        deleteArticlesByUrl([...selectedUrls]);
+        toggleSelectMode();
+        showToast('已删除所选文章');
+      });
+    }
+
+    // ---- 通用确认对话框 ----
+    let confirmCb = null;
+    function askConfirm(text, cb) {
+      confirmCb = cb;
+      document.getElementById('confirmText').textContent = text;
+      document.getElementById('confirmModal').hidden = false;
+    }
+    function closeConfirm() {
+      document.getElementById('confirmModal').hidden = true;
+      confirmCb = null;
+    }
+    function confirmYes() {
+      const cb = confirmCb;
+      closeConfirm();
+      if (cb) cb();
     }
 
     // ========== 回到顶部 ==========
@@ -1625,13 +1879,14 @@
     // 收录一篇文章：持久化 + 统一重渲染入口（单通道，避免重复渲染）
     function addCollectedArticle(article) {
       extraArticles.push(article);
-      articles.push(article);
       saveExtraArticles(extraArticles);
-
-      renderTagFilters();
-      renderArticles();
-      applyActiveTagButtons();
-      filterCards();
+      // 若该 url 曾被删除，重新收录即恢复
+      if (removedUrls.has(article.url)) {
+        removedUrls.delete(article.url);
+        saveJson(LS_KEY_REMOVED, [...removedUrls]);
+      }
+      rebuildArticles();
+      rerenderAll();
 
       const card = document.querySelector(`.article-card[data-id="${article.id}"]`);
       if (card) {
