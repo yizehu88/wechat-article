@@ -770,7 +770,7 @@
       font-size: 12.5px; font-family: monospace; resize: vertical; outline: none;
     }
     .modal textarea:focus { border-color: var(--accent); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 14px; }
     .btn-ghost {
       padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
       border: 1px solid var(--border); background: transparent; color: var(--text2);
@@ -984,9 +984,10 @@
   <div id="collectModal" class="modal-mask" hidden>
     <div class="modal">
       <h3 class="modal-title">手动收录</h3>
-      <p class="modal-desc">自动抓取失败或链接需登录时，可在文章页面右键 →「查看网页源代码」，全选复制后粘贴到下方：</p>
-      <textarea id="manualHtml" rows="9" placeholder="粘贴文章页面 HTML 或正文内容…"></textarea>
+      <p class="modal-desc">手机端：在微信打开文章 → 右上角「…」复制链接，或长按正文「全选 → 复制」→ 回到本页点「读取剪贴板」。电脑端：也可右键「查看网页源代码」全选复制后粘贴。</p>
+      <textarea id="manualHtml" rows="9" placeholder="粘贴文章链接、正文内容或网页 HTML…"></textarea>
       <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="pasteFromClipboard()">📋 读取剪贴板</button>
         <button type="button" class="btn-ghost" onclick="closeCollectModal()">取消</button>
         <button type="button" class="btn-primary" onclick="submitManualCollect()">解析并收录</button>
       </div>
@@ -1805,7 +1806,7 @@
       { mk: u => `https://thingproxy.freeboard.io/fetch/${u}`, headers: {} },
       { mk: u => `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(u)}`, headers: {} }
     ];
-    const FETCH_TIMEOUT_MS = 10000;
+    const FETCH_TIMEOUT_MS = 6000;
     async function fetchArticleHtml(url) {
       let lastErr;
       for (const p of CORS_PROXIES) {
@@ -1849,6 +1850,12 @@
       const paragraphs = rawText.split(/\n+/).map(p => p.replace(/\s+/g, ' ').trim()).filter(p => p.length > 0);
       const content = paragraphs.join(' ');
 
+      return assembleArticle({ title, account, author, paragraphs, url });
+    }
+
+    // HTML / 纯文本共用装配：摘要、要点、仓库、标签、评估
+    function assembleArticle({ title, account, author, paragraphs, url }) {
+      const content = paragraphs.join(' ');
       // 摘要：前两段较长文本
       const longParas = paragraphs.filter(p => p.length > 20);
       let summary = longParas.slice(0, 2).join(' ');
@@ -1906,6 +1913,37 @@
       };
     }
 
+    function looksLikeHtml(s) { return /<\/?[a-z][a-z0-9]*[\s>/]/i.test(s); }
+
+    // 手机端最常见场景：微信里「全选复制」得到的是纯文本，按行切分后走同一装配管线
+    function parseArticleText(text, url) {
+      const NOISE = /^(阅读原文|微信扫一扫|长按识别|预览时标签不可点|点击上方|关注公众号|分享|点赞|在看|收藏|写留言|继续滑动看下一个|向上滑动看下一个|字体|设置)$/;
+      const lines = text.split(/\r?\n/)
+        .map(l => l.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim())
+        .filter(Boolean)
+        .filter(l => !NOISE.test(l));
+
+      let title = lines[0] || '未获取到标题';
+      if (title.length > 80) title = title.slice(0, 80);
+
+      let rest = lines.slice(1);
+      let account = '手动收录';
+      let author = '';
+      if (rest.length && rest[0].length <= 24) {
+        if (/^(公众号|来源)[：:]\s*/.test(rest[0])) {
+          account = rest[0].replace(/^(公众号|来源)[：:]\s*/, '') || account;
+          rest = rest.slice(1);
+        } else if (/^作者[：:]\s*/.test(rest[0])) {
+          author = rest[0].replace(/^作者[：:]\s*/, '');
+          rest = rest.slice(1);
+        }
+      }
+
+      const paragraphs = rest.filter(l => l.length > 2);
+      if (!paragraphs.length) paragraphs.push(title);
+      return assembleArticle({ title, account, author, paragraphs, url });
+    }
+
     // 重渲染后恢复当前激活标签的视觉状态（数据更新不丢失筛选）
     function applyActiveTagButtons() {
       document.querySelectorAll('.tag-btn').forEach(b => {
@@ -1955,7 +1993,7 @@
         input.value = '';
       } catch (e) {
         console.error(e);
-        showToast('自动抓取失败，可尝试「手动粘贴」页面源代码收录', 'error');
+        showToast('自动抓取失败（微信文章禁止跨域抓取），请用「手动粘贴」→ 读取剪贴板', 'error');
         openCollectModal(url);
       } finally {
         btn.disabled = false;
@@ -1974,18 +2012,48 @@
       const m = document.getElementById('collectModal');
       if (m) m.hidden = true;
     }
+    // 手机端一键读取剪贴板（微信里复制的内容），失败时引导长按手动粘贴
+    async function pasteFromClipboard() {
+      const ta = document.getElementById('manualHtml');
+      const input = document.getElementById('collectUrl');
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('clipboard unsupported');
+        const txt = (await navigator.clipboard.readText() || '').trim();
+        if (!txt) { showToast('剪贴板是空的，请先复制文章链接或正文', 'warn'); return; }
+        if (ta) ta.value = txt;
+        if (/^https?:\/\/\S+$/i.test(txt) && txt.length < 500 && input) input.value = txt;
+        showToast('已读取剪贴板，点「解析并收录」即可');
+      } catch (e) {
+        if (ta) ta.focus();
+        showToast('无法自动读取剪贴板，请长按输入框手动粘贴', 'warn');
+      }
+    }
     function submitManualCollect() {
       const ta = document.getElementById('manualHtml');
       const input = document.getElementById('collectUrl');
       const raw = (ta ? ta.value : '').trim();
       if (!raw) { showToast('请先粘贴页面内容', 'warn'); return; }
+      // 剪贴板里只有链接时，直接走自动抓取流程
+      if (/^https?:\/\/\S+$/i.test(raw) && raw.length < 500) {
+        if (input) input.value = raw;
+        closeCollectModal();
+        collectArticle();
+        return;
+      }
+
       let url = pendingCollectUrl || (input ? input.value.trim() : '') || '';
       if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+      // 正文里若带公众号原文链接，优先用它做原文地址
+      if (!url) {
+        const m = raw.match(/https?:\/\/mp\.weixin\.qq\.com\/s[^\s"'<>）)】]*/);
+        if (m) url = m[0];
+      }
       if (!url) url = 'https://manual.local/' + Date.now();
 
       let article;
-      try { article = parseArticleHtml(raw, url); }
-      catch (e) { console.error(e); showToast('解析失败：内容格式不正确', 'error'); return; }
+      try {
+        article = looksLikeHtml(raw) ? parseArticleHtml(raw, url) : parseArticleText(raw, url);
+      } catch (e) { console.error(e); showToast('解析失败：内容格式不正确', 'error'); return; }
 
       if (articles.some(a => a.url === url)) { showToast('该链接已收录过了', 'warn'); return; }
       // 手动模式 url 多为自动生成，按标题去重避免同一篇重复收录
