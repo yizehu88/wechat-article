@@ -856,13 +856,25 @@
     .batch-danger { color: #fff; background: var(--red); border-color: var(--red); }
     .batch-danger:hover { filter: brightness(1.1); }
 
-    /* 单篇删除按钮 */
-    .card-del {
-      border: none; background: transparent; cursor: pointer;
-      font-size: 14px; line-height: 1; padding: 4px 6px; border-radius: 6px;
-      color: var(--text2); opacity: .55; transition: all .2s; flex-shrink: 0;
+    /* 单篇删除按钮（与展开箭头组成右侧操作组） */
+    .card-ops {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
-    .card-del:hover { opacity: 1; color: var(--red); background: rgba(248, 81, 73, .12); }
+    .card-del {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; padding: 0; border-radius: 6px;
+      border: 1px solid transparent; background: transparent; cursor: pointer;
+      color: var(--text2); opacity: .7; transition: all .2s;
+    }
+    .card-del:hover {
+      opacity: 1; color: #ff7b72;
+      background: rgba(248, 81, 73, .12);
+      border-color: rgba(248, 81, 73, .35);
+    }
     .article-card.selectable .card-del { display: none; }
 
     /* 批量选择模式 */
@@ -1487,8 +1499,10 @@
         <div class="card-summary-body">
           <div class="card-title-row">
             <h2 class="card-title">${a.title}</h2>
-            <button type="button" class="card-del" title="删除这篇文章" onclick="event.stopPropagation();removeOneArticle(this)">🗑</button>
-            <span class="expand-icon">▼</span>
+            <span class="card-ops">
+              <button type="button" class="card-del" title="删除这篇文章" onclick="event.stopPropagation();removeOneArticle(this)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+              <span class="expand-icon">▼</span>
+            </span>
           </div>
           <div class="card-meta">
             <span style="color:var(--text2);font-size:12px;">📝 ${a.account}${a.author ? ' · ' + a.author : ''}</span>
