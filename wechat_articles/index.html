@@ -643,6 +643,273 @@
         display: none;
       }
     }
+
+    /* ========== 一键收录 ========== */
+    .collect-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .collect-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .collect-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .collect-input:focus {
+      border-color: var(--accent);
+    }
+
+    .collect-btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .collect-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .collect-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .collect-hint {
+      width: 100%;
+      font-size: 11.5px;
+      color: var(--text2);
+      margin-top: -2px;
+    }
+
+    .card-new {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(63, 185, 80, .25);
+      animation: cardPulse 1.2s ease-out;
+    }
+
+    @keyframes cardPulse {
+      0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, .5); }
+      100% { box-shadow: 0 0 0 10px rgba(63, 185, 80, 0); }
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-error { border-color: var(--red); color: #ffa198; }
+    .toast-warn { border-color: var(--orange); color: #e3b341; }
+
+    .collect-btn-ghost { background: transparent; color: var(--accent); }
+    .collect-btn-ghost:hover { background: rgba(64, 120, 242, .1); }
+
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, .55);
+      display: flex; align-items: center; justify-content: center; z-index: 400;
+      padding: 20px;
+    }
+    .modal-mask[hidden] { display: none; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; width: 100%; max-width: 560px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+    }
+    .modal-title { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    .modal-desc { margin: 0 0 12px; font-size: 12.5px; color: var(--text2); line-height: 1.6; }
+    .modal textarea {
+      width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 12.5px; font-family: monospace; resize: vertical; outline: none;
+    }
+    .modal textarea:focus { border-color: var(--accent); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+    .btn-ghost {
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
+      border: 1px solid var(--border); background: transparent; color: var(--text2);
+    }
+    .btn-ghost:hover { background: var(--bg); }
+    .btn-primary {
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--accent); background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    /* ========== UI 美化（覆盖层） ========== */
+    :root {
+      color-scheme: dark;
+      --grad: linear-gradient(135deg, #58a6ff 0%, #bc8cff 100%);
+      --grad-btn: linear-gradient(135deg, #1f6feb 0%, #8957e5 100%);
+    }
+
+    body {
+      background:
+        radial-gradient(900px 400px at 85% -10%, rgba(137, 87, 229, .14), transparent 60%),
+        radial-gradient(800px 380px at 8% -8%, rgba(31, 111, 235, .16), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    .header { border-bottom: none; padding: 44px 0 26px; }
+    .header::after {
+      content: ""; display: block; width: 120px; height: 3px; margin: 22px auto 0;
+      background: var(--grad); border-radius: 3px;
+    }
+    .header h1 {
+      font-size: 34px; letter-spacing: 2px;
+      background: var(--grad);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header h1 span { color: inherit; }
+    .header p { letter-spacing: .5px; }
+
+    .toolbar, .collect-bar {
+      background: rgba(22, 27, 34, .82);
+      border-color: #272d36;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    }
+
+    .search-box input, .collect-input { border-radius: 10px; transition: border-color .2s, box-shadow .2s; }
+    .search-box input:focus, .collect-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(88, 166, 255, .15);
+    }
+
+    .tag-btn.active { background: var(--grad-btn); border-color: transparent; box-shadow: 0 2px 10px rgba(31, 111, 235, .35); }
+
+    .collect-btn { background: var(--grad-btn); border: none; border-radius: 10px; }
+    .collect-btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--accent); }
+
+    .stats { align-items: center; }
+    .stats b {
+      background: var(--grad);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .article-card {
+      border-radius: 14px;
+      border-color: #272d36;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(88, 166, 255, .55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+    }
+    .article-card.expanded { border-color: rgba(88, 166, 255, .45); }
+
+    .card-num { background: var(--grad-btn); box-shadow: 0 2px 8px rgba(31, 111, 235, .35); }
+
+    .batch-btn { border-radius: 10px; transition: all .2s; }
+    .batch-manage { margin-left: auto; color: var(--red); }
+    .batch-manage:hover { background: rgba(248, 81, 73, .12); border-color: var(--red); color: var(--red); }
+    .batch-danger { color: #fff; background: var(--red); border-color: var(--red); }
+    .batch-danger:hover { filter: brightness(1.1); }
+
+    /* 单篇删除按钮（与展开箭头组成右侧操作组） */
+    .card-ops {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .card-del {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; padding: 0; border-radius: 6px;
+      border: 1px solid transparent; background: transparent; cursor: pointer;
+      color: var(--text2); opacity: .7; transition: all .2s;
+    }
+    .card-del:hover {
+      opacity: 1; color: #ff7b72;
+      background: rgba(248, 81, 73, .12);
+      border-color: rgba(248, 81, 73, .35);
+    }
+    .article-card.selectable .card-del { display: none; }
+
+    /* 批量选择模式 */
+    .select-bar {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      padding: 12px 16px; margin-bottom: 16px;
+      background: rgba(31, 111, 235, .08);
+      border: 1px solid rgba(88, 166, 255, .35); border-radius: 12px;
+    }
+    .select-bar[hidden] { display: none; }
+    .select-count { font-size: 13px; color: var(--text); margin-right: auto; }
+    .select-count b { color: var(--accent); font-size: 16px; }
+
+    .article-card.selectable .card-summary { cursor: default; }
+    .article-card.selectable:hover { transform: none; }
+    .article-card.selected {
+      border-color: var(--accent);
+      background: rgba(31, 111, 235, .07);
+      box-shadow: 0 0 0 1px rgba(88, 166, 255, .35);
+    }
+    .card-check {
+      width: 18px; height: 18px; margin-top: 6px; cursor: pointer;
+      accent-color: #1f6feb; flex-shrink: 0;
+    }
+
+    .btn-danger {
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--red); background: var(--red); color: #fff;
+    }
+    .btn-danger:hover { filter: brightness(1.1); }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 6px; border: 2px solid var(--bg); }
+    ::-webkit-scrollbar-thumb:hover { background: #48525e; }
+    ::-webkit-scrollbar-track { background: transparent; }
   </style>
 </head>
 
@@ -666,6 +933,15 @@
     <button type="button" class="clear-btn" onclick="resetFilters()">✕ 清除筛选</button>
   </div>
 
+  <!-- 一键收录 -->
+  <div class="collect-bar">
+    <span class="collect-label">📥 一键收录</span>
+    <input type="url" id="collectUrl" class="collect-input" placeholder="粘贴公众号/文章链接，回车或点按钮即可收录" onkeydown="if(event.key==='Enter')collectArticle()">
+    <button type="button" id="collectBtn" class="collect-btn" onclick="collectArticle()">一键收录</button>
+    <button type="button" class="collect-btn collect-btn-ghost" onclick="openCollectModal()">手动粘贴</button>
+    <span class="collect-hint">自动抓取并生成摘要 / 标签 / 要点，即时更新本页（保存在当前浏览器）；抓取失败可点「手动粘贴」</span>
+  </div>
+
   <!-- Stats -->
   <div class="stats" id="statsBar">
     共 <b id="totalCount">0</b> 篇文章 · <b id="repoCount">0</b> 个仓库 · 当前显示 <b id="visibleCount">0</b> 篇
@@ -675,6 +951,16 @@
   <div class="batch-actions">
     <button type="button" class="batch-btn" onclick="expandAll()">📂 全部展开</button>
     <button type="button" class="batch-btn" onclick="collapseAll()">📁 全部折叠</button>
+    <button type="button" class="batch-btn batch-manage" onclick="toggleSelectMode()">🗑 批量管理</button>
+  </div>
+
+  <!-- 批量选择操作条 -->
+  <div class="select-bar" id="selectBar" hidden>
+    <span class="select-count">已选 <b id="selectedCount">0</b> 篇</span>
+    <button type="button" class="batch-btn" onclick="selectAllVisible()">☑ 全选当前</button>
+    <button type="button" class="batch-btn" onclick="clearSelection()">清空</button>
+    <button type="button" class="batch-btn batch-danger" onclick="deleteSelected()">🗑 删除所选</button>
+    <button type="button" class="batch-btn" onclick="toggleSelectMode()">退出</button>
   </div>
 
   <!-- Articles Container -->
@@ -693,10 +979,34 @@
 
   <button type="button" class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+  <div id="toast" class="toast"></div>
+
+  <div id="collectModal" class="modal-mask" hidden>
+    <div class="modal">
+      <h3 class="modal-title">手动收录</h3>
+      <p class="modal-desc">自动抓取失败或链接需登录时，可在文章页面右键 →「查看网页源代码」，全选复制后粘贴到下方：</p>
+      <textarea id="manualHtml" rows="9" placeholder="粘贴文章页面 HTML 或正文内容…"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="closeCollectModal()">取消</button>
+        <button type="button" class="btn-primary" onclick="submitManualCollect()">解析并收录</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-mask" hidden>
+    <div class="modal" style="max-width:420px">
+      <h3 class="modal-title">确认删除</h3>
+      <p class="modal-desc" id="confirmText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="closeConfirm()">取消</button>
+        <button type="button" class="btn-danger" onclick="confirmYes()">删除</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // ========== 数据 ==========
-    const articles = [
+    let BASE_ARTICLES = [
       {
         id: 1,
         title: "Kronos：重塑金融市场的语言模型",
@@ -1163,7 +1473,37 @@
     }
     // <<< tag-extractor
 
-    const allTags = [...new Set(articles.flatMap(a => a.tags))];
+    // ========== 本地数据层：收录(extra) + 删除(removed)，均存 localStorage ==========
+    const LS_KEY_EXTRA = 'wechat_articles:extra';
+    const LS_KEY_REMOVED = 'wechat_articles:removed';
+    function loadJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || '') || fallback; } catch (e) { return fallback; }
+    }
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+    function loadExtraArticles() { return loadJson(LS_KEY_EXTRA, []); }
+    function saveExtraArticles(list) { saveJson(LS_KEY_EXTRA, list); }
+
+    let extraArticles = loadExtraArticles();
+    let removedUrls = new Set(loadJson(LS_KEY_REMOVED, []));
+    let articles = [];
+
+    // 基础数据 + 本地收录 - 已删除（按 url 标记，base 与收录文章统一处理）
+    function rebuildArticles() {
+      articles = BASE_ARTICLES.concat(extraArticles).filter(a => !removedUrls.has(a.url));
+    }
+    rebuildArticles();
+
+    // 统一重渲染入口：标签 → 卡片 → 恢复激活标签 → 应用当前筛选（单通道，避免重复渲染）
+    function rerenderAll() {
+      renderTagFilters();
+      renderArticles();
+      applyActiveTagButtons();
+      filterCards();
+    }
+
+    // allTags 改在 renderTagFilters 中按需计算，保证新增文章的标签能热更新
 
     const tagColorMap = {
       "AI大模型": "tag-ai", "智能体": "tag-llm", "量化交易": "tag-quant",
@@ -1189,6 +1529,7 @@
 
     // ========== 渲染 ==========
     function renderTagFilters() {
+      const allTags = [...new Set(articles.flatMap(a => a.tags))];
       document.getElementById('tagFilters').innerHTML = allTags.map(tag =>
         `<button class="tag-btn" data-tag="${tag}" onclick="toggleTag(this)">${tag}</button>`
       ).join('');
@@ -1196,17 +1537,21 @@
 
     function renderArticles() {
       const container = document.getElementById('articlesContainer');
-      container.innerHTML = articles.map(a => `
-    <article class="article-card" data-id="${a.id}" data-tags="${a.tags.join(',').toLowerCase()}"
+      container.innerHTML = articles.map((a, idx) => `
+    <article class="article-card${selectMode ? ' selectable' : ''}${selectMode && selectedUrls.has(a.url) ? ' selected' : ''}" data-id="${a.id}" data-url="${a.url.replace(/"/g, '&quot;')}" data-tags="${a.tags.join(',').toLowerCase()}"
              data-text="${((a.title + ' ' + a.summary + ' ' + a.keyPoints.join(' ') + ' ' + a.account).toLowerCase()).replace(/"/g, '&quot;').replace(/'/g, '&#39;')}">
 
       <!-- 折叠视图：标题 + 简介（始终可见） -->
       <div class="card-summary" onclick="toggleCard(this)">
-        <span class="card-num">#${a.id}</span>
+        ${selectMode ? `<input type="checkbox" class="card-check" ${selectedUrls.has(a.url) ? 'checked' : ''} onclick="event.stopPropagation();toggleSelectCard(this.closest('.article-card'))">` : ''}
+        <span class="card-num">#${idx + 1}</span>
         <div class="card-summary-body">
           <div class="card-title-row">
             <h2 class="card-title">${a.title}</h2>
-            <span class="expand-icon">▼</span>
+            <span class="card-ops">
+              <button type="button" class="card-del" title="删除这篇文章" onclick="event.stopPropagation();removeOneArticle(this)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+              <span class="expand-icon">▼</span>
+            </span>
           </div>
           <div class="card-meta">
             <span style="color:var(--text2);font-size:12px;">📝 ${a.account}${a.author ? ' · ' + a.author : ''}</span>
@@ -1270,6 +1615,7 @@
     // ========== 折叠/展开逻辑 ==========
     function toggleCard(summaryEl) {
       const card = summaryEl.closest('.article-card');
+      if (selectMode) { toggleSelectCard(card); return; }
       card.classList.toggle('expanded');
     }
 
@@ -1334,10 +1680,325 @@
       document.getElementById('visibleCount').textContent = articles.length;
     }
 
+    // ========== 删除 / 批量删除 ==========
+    function deleteArticlesByUrl(urls) {
+      const set = new Set(urls);
+      urls.forEach(u => removedUrls.add(u));
+      saveJson(LS_KEY_REMOVED, [...removedUrls]);
+      extraArticles = extraArticles.filter(a => !set.has(a.url));
+      saveExtraArticles(extraArticles);
+      rebuildArticles();
+      rerenderAll();
+    }
+
+    function removeOneArticle(btn) {
+      const card = btn.closest('.article-card');
+      const url = card.dataset.url;
+      const title = card.querySelector('.card-title')?.textContent || '该文章';
+      askConfirm(`确定删除「${title}」吗？（仅在本浏览器移除）`, () => {
+        deleteArticlesByUrl([url]);
+        showToast('已删除');
+      });
+    }
+
+    // ---- 批量选择模式 ----
+    let selectMode = false;
+    let selectedUrls = new Set();
+
+    function toggleSelectMode() {
+      selectMode = !selectMode;
+      selectedUrls.clear();
+      document.getElementById('selectBar').hidden = !selectMode;
+      renderArticles();
+      filterCards();
+      updateSelectedCount();
+    }
+
+    function toggleSelectCard(card) {
+      const url = card.dataset.url;
+      if (selectedUrls.has(url)) selectedUrls.delete(url); else selectedUrls.add(url);
+      card.classList.toggle('selected', selectedUrls.has(url));
+      const cb = card.querySelector('.card-check');
+      if (cb) cb.checked = selectedUrls.has(url);
+      updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      const el = document.getElementById('selectedCount');
+      if (el) el.textContent = selectedUrls.size;
+    }
+
+    function selectAllVisible() {
+      document.querySelectorAll('.article-card:not(.hidden)').forEach(c => selectedUrls.add(c.dataset.url));
+      syncSelectionDom();
+    }
+
+    function clearSelection() {
+      selectedUrls.clear();
+      syncSelectionDom();
+    }
+
+    function syncSelectionDom() {
+      document.querySelectorAll('.article-card').forEach(c => {
+        const on = selectedUrls.has(c.dataset.url);
+        c.classList.toggle('selected', on);
+        const cb = c.querySelector('.card-check');
+        if (cb) cb.checked = on;
+      });
+      updateSelectedCount();
+    }
+
+    function deleteSelected() {
+      if (selectedUrls.size === 0) { showToast('请先勾选要删除的文章', 'warn'); return; }
+      askConfirm(`确定删除选中的 ${selectedUrls.size} 篇文章吗？（仅在本浏览器移除）`, () => {
+        deleteArticlesByUrl([...selectedUrls]);
+        toggleSelectMode();
+        showToast('已删除所选文章');
+      });
+    }
+
+    // ---- 通用确认对话框 ----
+    let confirmCb = null;
+    function askConfirm(text, cb) {
+      confirmCb = cb;
+      document.getElementById('confirmText').textContent = text;
+      document.getElementById('confirmModal').hidden = false;
+    }
+    function closeConfirm() {
+      document.getElementById('confirmModal').hidden = true;
+      confirmCb = null;
+    }
+    function confirmYes() {
+      const cb = confirmCb;
+      closeConfirm();
+      if (cb) cb();
+    }
+
     // ========== 回到顶部 ==========
     window.addEventListener('scroll', () => {
       document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
     });
+
+    // ========== 一键收录：抓取 + 解析 + 热更新 ==========
+
+    // 抓取内容来自外部不可信，入库前转义，防止 XSS（约束 6.2）
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.className = 'toast show' + (type === 'error' ? ' toast-error' : (type === 'warn' ? ' toast-warn' : ''));
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { t.className = 'toast'; }, 3200);
+    }
+
+    // 浏览器受 CORS 限制无法直连 mp.weixin.qq.com，依次尝试无密钥的公共抓取代理。
+    // 每个代理设独立超时，避免单个慢代理拖垮整体；全部失败时走「手动粘贴」兜底。
+    const CORS_PROXIES = [
+      { mk: u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`, headers: {} },
+      { mk: u => `https://r.jina.ai/${u}`, headers: { 'Accept': 'text/html' } },
+      { mk: u => `https://thingproxy.freeboard.io/fetch/${u}`, headers: {} },
+      { mk: u => `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(u)}`, headers: {} }
+    ];
+    const FETCH_TIMEOUT_MS = 10000;
+    async function fetchArticleHtml(url) {
+      let lastErr;
+      for (const p of CORS_PROXIES) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+        try {
+          const res = await fetch(p.mk(url), { cache: 'no-store', headers: p.headers, signal: ctrl.signal });
+          if (!res.ok) continue;
+          const txt = await res.text();
+          if (txt && txt.length > 300) return txt;
+        } catch (e) { lastErr = e; }
+        finally { clearTimeout(timer); }
+      }
+      throw lastErr || new Error('fetch failed');
+    }
+
+    // 解析文章 HTML（移植 scripts/collect_article.py 的逻辑）
+    function parseArticleHtml(html, url) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const pick = (sels) => {
+        for (const s of sels) {
+          const el = doc.querySelector(s);
+          if (el) {
+            const t = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (t) return t;
+          }
+        }
+        return '';
+      };
+
+      let title = pick(['#activity-name', '.rich_media_title', 'h1', 'title']);
+      if (!title) title = '未获取到标题';
+      if (title.length > 80) title = title.slice(0, 80);
+
+      const account = pick(['#js_name', '.account_nickname', '.profile_nickname']) || '未获取到公众号';
+      const author = pick(['#js_author', '.rich_media_meta_text']) || '';
+
+      const contentEl = doc.querySelector('#js_content') || doc.querySelector('.rich_media_content')
+        || doc.querySelector('article') || doc.body;
+      const rawText = contentEl ? (contentEl.innerText || contentEl.textContent || '') : '';
+      const paragraphs = rawText.split(/\n+/).map(p => p.replace(/\s+/g, ' ').trim()).filter(p => p.length > 0);
+      const content = paragraphs.join(' ');
+
+      // 摘要：前两段较长文本
+      const longParas = paragraphs.filter(p => p.length > 20);
+      let summary = longParas.slice(0, 2).join(' ');
+      if (!summary) summary = content.slice(0, 120);
+      if (summary.length > 150) summary = summary.slice(0, 147) + '...';
+      if (!summary) summary = '暂无摘要';
+
+      // 核心要点：长度适中的段落，最多 6 条
+      const keyPoints = [];
+      for (const p of paragraphs) {
+        if (p.length > 20 && p.length < 200) {
+          const clean = p.replace(/[^\u4e00-\u9fa5a-zA-Z0-9，。、；：""''（）《》！!?？.,\-]/g, '').trim();
+          if (clean.length > 10) keyPoints.push(clean);
+        }
+        if (keyPoints.length >= 6) break;
+      }
+      if (keyPoints.length === 0) keyPoints.push('暂无核心要点');
+
+      // 关联仓库：提取 GitHub / Gitee 链接，最多 3 个
+      const repos = [];
+      const seen = new Set();
+      const urlRe = /https?:\/\/(github\.com|gitee\.com)\/[A-Za-z0-9\-_.]+\/[A-Za-z0-9\-_./]+/g;
+      const matches = content.match(urlRe) || [];
+      for (const u of matches) {
+        const clean = u.split(/[)）\s"'"]/)[0];
+        const name = clean.split('/').pop().replace(/\.git$/, '');
+        if (name && name.length > 2 && !seen.has(name)) {
+          repos.push({ name: escapeHtml(name), github: clean, localPath: '—', status: 'pending', stars: '—' });
+          seen.add(name);
+        }
+        if (repos.length >= 3) break;
+      }
+
+      // 标签：统一走受控词表算法（与页面既有文章一致）
+      const tags = extractTags({ title, summary, keyPoints, account, repos });
+
+      const today = new Date();
+      const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      const tagsStr = tags.join('、');
+      const reposInfo = repos.length ? `关联仓库：${repos.map(r => r.name).join('、')}` : '暂无关联仓库';
+      const evaluation = `本文涵盖${tagsStr}领域，${reposInfo}。由一键收录自动生成，建议结合原文深入研究具体实现细节。`;
+
+      return {
+        id: Date.now(),
+        title: escapeHtml(title),
+        account: escapeHtml(account),
+        author: escapeHtml(author),
+        date,
+        url,
+        tags,
+        summary: escapeHtml(summary),
+        keyPoints: keyPoints.map(escapeHtml),
+        repos,
+        evaluation: escapeHtml(evaluation)
+      };
+    }
+
+    // 重渲染后恢复当前激活标签的视觉状态（数据更新不丢失筛选）
+    function applyActiveTagButtons() {
+      document.querySelectorAll('.tag-btn').forEach(b => {
+        b.classList.toggle('active', activeTags.has(b.dataset.tag));
+      });
+    }
+
+    // 收录一篇文章：持久化 + 统一重渲染入口（单通道，避免重复渲染）
+    function addCollectedArticle(article) {
+      extraArticles.push(article);
+      saveExtraArticles(extraArticles);
+      // 若该 url 曾被删除，重新收录即恢复
+      if (removedUrls.has(article.url)) {
+        removedUrls.delete(article.url);
+        saveJson(LS_KEY_REMOVED, [...removedUrls]);
+      }
+      rebuildArticles();
+      rerenderAll();
+
+      const card = document.querySelector(`.article-card[data-id="${article.id}"]`);
+      if (card) {
+        card.classList.add('expanded', 'card-new');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => card.classList.remove('card-new'), 3500);
+      }
+    }
+
+    async function collectArticle() {
+      const input = document.getElementById('collectUrl');
+      const btn = document.getElementById('collectBtn');
+      let url = (input.value || '').trim();
+      if (!url) { showToast('请先粘贴一个链接', 'warn'); input.focus(); return; }
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      try { new URL(url); } catch (e) { showToast('链接格式不正确', 'error'); return; }
+
+      if (articles.some(a => a.url === url)) { showToast('该链接已收录过了', 'warn'); return; }
+
+      btn.disabled = true;
+      const oldText = btn.textContent;
+      btn.textContent = '收录中...';
+      showToast('正在抓取并解析文章...');
+      try {
+        const html = await fetchArticleHtml(url);
+        const article = parseArticleHtml(html, url);
+        addCollectedArticle(article);
+        showToast(`✅ 已收录：${article.title}`);
+        input.value = '';
+      } catch (e) {
+        console.error(e);
+        showToast('自动抓取失败，可尝试「手动粘贴」页面源代码收录', 'error');
+        openCollectModal(url);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    // 手动收录兜底：代理全失败时粘贴页面 HTML，复用同一套解析与热更新管线
+    let pendingCollectUrl = '';
+    function openCollectModal(url) {
+      pendingCollectUrl = url || '';
+      const m = document.getElementById('collectModal');
+      if (m) m.hidden = false;
+    }
+    function closeCollectModal() {
+      const m = document.getElementById('collectModal');
+      if (m) m.hidden = true;
+    }
+    function submitManualCollect() {
+      const ta = document.getElementById('manualHtml');
+      const input = document.getElementById('collectUrl');
+      const raw = (ta ? ta.value : '').trim();
+      if (!raw) { showToast('请先粘贴页面内容', 'warn'); return; }
+      let url = pendingCollectUrl || (input ? input.value.trim() : '') || '';
+      if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+      if (!url) url = 'https://manual.local/' + Date.now();
+
+      let article;
+      try { article = parseArticleHtml(raw, url); }
+      catch (e) { console.error(e); showToast('解析失败：内容格式不正确', 'error'); return; }
+
+      if (articles.some(a => a.url === url)) { showToast('该链接已收录过了', 'warn'); return; }
+      // 手动模式 url 多为自动生成，按标题去重避免同一篇重复收录
+      if (article.title !== '未获取到标题' && articles.some(a => a.title === article.title)) {
+        showToast('该文章已收录过了（标题重复）', 'warn'); return;
+      }
+
+      addCollectedArticle(article);
+      showToast(`✅ 已收录：${article.title}`);
+      ta.value = '';
+      pendingCollectUrl = '';
+      closeCollectModal();
+    }
 
     // ========== 初始化 ==========
     renderTagFilters();
